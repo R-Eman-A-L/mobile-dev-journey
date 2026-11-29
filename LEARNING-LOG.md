@@ -533,3 +533,23 @@ Learned: Asking questions before building saves hours. Money is stored in
 cents, converted once in and once out. Test data must make the wrong version
 give a different answer. One project per folder, and commit folder moves right
 away. The last "Caused by:" (and Hilt's "Did you forget…?") usually says the fix.
+
+
+## Day 36 (Nov 29): Connecting Firebase (Week 8, Day 1)
+
+Did: Authentication (who are you?) vs authorization (what may you do?).
+Created the Firebase project, added the Android app (com.example.streakbook),
+google-services.json in app/, Google Services plugin 4.6.0, Firebase BoM,
+firebase-auth, Email/Password enabled. The app builds and works as before.
+
+Problem: BoM 35.2.0 failed: "firebase-auth-25.0.0 … metadata is 2.4.0,
+expected version is 2.2.0". google-services.json was staged even after
+adding it to .gitignore, and the .gitignore line pointed to app/app/.
+
+Fix: Pinned the BoM to 34.19.0; Kotlin upgrade moved to Week 10. Wrote
+/google-services.json in app/.gitignore and ran git restore --staged.
+
+Learned: A Kotlin compiler reads library metadata only one version ahead.
+Don't change the toolchain in the middle of a feature. A .gitignore path
+starts from its own folder, and .gitignore doesn't affect files git already
+has staged or tracked.
