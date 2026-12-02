@@ -534,7 +534,6 @@ cents, converted once in and once out. Test data must make the wrong version
 give a different answer. One project per folder, and commit folder moves right
 away. The last "Caused by:" (and Hilt's "Did you forget…?") usually says the fix.
 
-
 ## Day 36 (Nov 29): Connecting Firebase (Week 8, Day 1)
 
 Did: Authentication (who are you?) vs authorization (what may you do?).
@@ -553,3 +552,27 @@ Learned: A Kotlin compiler reads library metadata only one version ahead.
 Don't change the toolchain in the middle of a feature. A .gitignore path
 starts from its own folder, and .gitignore doesn't affect files git already
 has staged or tracked.
+
+## Day 37: The AuthRepository (Dec 1)
+
+**What I built**
+
+- Added kotlinx-coroutines-play-services 1.11.0 so Firebase's `Task` can use `.await()`.
+- My own types in `data/`: `User(id, email)`, sealed `AuthError` (WrongCredentials, EmailAlreadyUsed, WeakPassword, NoInternet, Unknown), `AuthException`.
+- `AuthRepository` interface, written from what the ViewModel needs (nothing named Firebase in it).
+- `FirebaseAuthRepository`: `.await()` + 5 catch blocks that translate Firebase's exceptions into `AuthException(AuthError.X)`.
+- Hilt: `@Provides @Singleton FirebaseAuth = Firebase.auth` in AppModule, `@Binds AuthRepository` in BindingsModule.
+- `FakeAuthRepository` in src/main/data: sign-up signs you in, sign-in returns the same User, `failWith` simulates errors.
+
+**Mistakes and what they taught me**
+
+- Typos (`AutException`, `singUp`, `singOut`) built fine: the compiler doesn't check names nobody calls yet. Fix names before other code uses them.
+- I thought the last catch (`FirebaseException`) catches my `AuthException`. It doesn't: its parent is `Exception`, so it passes through all 5 catch blocks.
+- My fake's `signIn` built a new User with `nextId`, so the same person got `user-2` after signing in again. Fixed with a `users` map.
+
+**Rules to keep**
+
+- catch blocks: top to bottom, first match only → child before parent (Ctrl+H shows the family tree).
+- Never `catch (e: Exception)` around `.await()`: it would swallow cancellation.
+- Id = identity (never changes); email / name = labels.
+- Trade-off: the 5 catch blocks are written twice. OK for 2 copies; one private function at the third.
