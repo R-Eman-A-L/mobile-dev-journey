@@ -576,3 +576,25 @@ has staged or tracked.
 - Never `catch (e: Exception)` around `.await()`: it would swallow cancellation.
 - Id = identity (never changes); email / name = labels.
 - Trade-off: the 5 catch blocks are written twice. OK for 2 copies; one private function at the third.
+
+
+## Day 38: The SignInViewModel (Dec 7)
+
+**What I built**
+- `SignInUiState(email, password, isLoading, errorMessage, isSignedIn)`, starting box on line one: `isSignedIn = auth.currentUser() != null`.
+- `SignInViewModel`: `onEmailChanged` / `onPasswordChanged` (clear the error), and one private `submit(createAccount)` for both buttons:
+  double-tap guard → trim the email, validate locally (`PatternsCompat`) → `isLoading = true` → Firebase in a `launch` → `isLoading = false` on both paths.
+- `messageFor(AuthError)`: a `when` with no `else`.
+- 3 unit tests with `FakeAuthRepository` (bad email, wrong password, success). Broke `isLoading` on purpose: exactly test 3 turned red.
+
+**Mistakes and what they taught me**
+- An `init` block built a `SignInUiState` and threw it away: valid code, nothing stored. Put a known value on the `MutableStateFlow` line.
+- Left `isLoading = true` on the success path: the button would stay dead after a sign-out. Reset it on BOTH paths.
+- Thought `SignInUiState.email` held the trimmed email: the trimmed value is a local `val`, and `copy` only changes the fields you name.
+- Thought `validate` rejected a wrong password: it only checks the format. Only Firebase knows the password.
+
+**Rules to keep**
+- Guards from cheapest to slowest. A `return` leaves the function.
+- Trim the email, never the password. No 6-character rule in the app: Firebase's policy decides.
+- `android.util.Patterns` breaks unit tests; `androidx.core.util.PatternsCompat` doesn't.
+- The rule lives where the decision is made (ViewModel); the screen only shows it.
