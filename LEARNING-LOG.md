@@ -598,3 +598,24 @@ has staged or tracked.
 - Trim the email, never the password. No 6-character rule in the app: Firebase's policy decides.
 - `android.util.Patterns` breaks unit tests; `androidx.core.util.PatternsCompat` doesn't.
 - The rule lives where the decision is made (ViewModel); the screen only shows it.
+
+
+## Day 39: The sign-in screen (Dec 10)
+
+**What I built**
+- Stateless `SignInScreen(state, onEmailChanged, onPasswordChanged, onSignIn, onSignUp)` + a thin `SignInRoute` with `hiltViewModel()` and `collectAsStateWithLifecycle()`.
+- Email field: value-based `OutlinedTextField`, `KeyboardType.Email` + `ImeAction.Next`, autofill `contentType = Username + EmailAddress`.
+- Password field: `PasswordVisualTransformation()`, `KeyboardType.Password` + `ImeAction.Done`, `contentType = Password`.
+- Error text only when there is one; both buttons `enabled = !state.isLoading`; spinner inside Sign in while loading.
+- 3 Previews: empty, Loading, Error. All matched my predictions.
+
+**Mistakes and what they taught me**
+- Forgot `fillMaxWidth()` on the Sign in button: the Preview showed it right away.
+- Previews didn't appear: the panel was stuck on one Preview. Closing and reopening the file tab fixed it.
+
+**Rules to keep**
+- The field shows the box (`value`), each key goes to the ViewModel (`onValueChange`).
+- `PasswordVisualTransformation` only changes what's drawn.
+- The screen shows, the ViewModel decides.
+- One Preview per state of the box; Previews check nothing automatically.
+- `git add` → `git status` → `git diff --staged` → `git commit`.
