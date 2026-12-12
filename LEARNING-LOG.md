@@ -619,3 +619,24 @@ has staged or tracked.
 - The screen shows, the ViewModel decides.
 - One Preview per state of the box; Previews check nothing automatically.
 - `git add` → `git status` → `git diff --staged` → `git commit`.
+
+## Day 40: Sign-in navigation and sign out (Dec 12)
+
+**What I built**
+- `SignInKey`, and `SignInRoute(onSignedIn)` with `LaunchedEffect(state.isSignedIn)`.
+- On success: `backStack.add(HabitListKey)` then `backStack.remove(SignInKey)` (add first: the pile is never empty).
+- The first card comes from `auth.currentUser()` in `MainActivity`, with field injection (`@Inject lateinit var auth: AuthRepository`).
+- Sign out: `HabitListViewModel.onSignOut()` calls `auth.signOut()`; the button calls it, then `onSignedOut`, which adds `SignInKey` and removes every other card.
+- The compiler listed the tests to fix: added `FakeAuthRepository()`. 18 tests green.
+- Checked on the phone: right first screen, success → list, Back closes the app, sign out → sign-in. Account visible in the Firebase console.
+
+**Mistakes and what they taught me**
+- Predicted the app would reopen on sign-in: Firebase saves the signed-in user on the phone, and `isSignedIn` on line one sent me to the list.
+- Wrote `[]` for the back stack in every row: the pile always holds at least one card.
+
+**Rules to keep**
+- Navigation 3: I hold the pile (a list); `NavDisplay` draws the last card; `entryProvider` maps keys to screens.
+- `LaunchedEffect(key)` runs once, then only when `key` changes.
+- Constructor injection for my classes; field injection for classes Android creates.
+- Sign out: business action first (ViewModel), navigation second (top of the app).
+- Shrink the problem until I can see the next step.
