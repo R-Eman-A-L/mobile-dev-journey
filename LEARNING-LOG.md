@@ -640,3 +640,25 @@ has staged or tracked.
 - Constructor injection for my classes; field injection for classes Android creates.
 - Sign out: business action first (ViewModel), navigation second (top of the app).
 - Shrink the problem until I can see the next step.
+
+
+## Day 41: Testing sign-in (Dec 15)
+
+**What I built**
+- 3 screen tests on the stateless `SignInScreen` with a fixed state:
+  loading disables "Create account" and hides "Sign in" (`assertIsNotEnabled`, `assertDoesNotExist`),
+  the error text shows, and typing reaches `onEmailChanged` (`performTextInput` + a `typed` variable).
+- Experiment: a test with `var state by mutableStateOf(...)` and an "operator" lambda made the typed text appear in the field.
+- 2 unit tests: sign-out leaves nobody signed in (checked the start first), and sign-up with an existing email shows the message.
+- Every new test seen red once. 20 unit tests green.
+
+**Mistakes and what they taught me**
+- Predicted the field would show what I typed: with a fixed state, nobody updates the box, so the field stays empty.
+- Explained field vs constructor injection with "who wrote the class": the real question is who calls the constructor.
+- Wrote `errorMessage = true` in a trace: write the real value with its real type.
+
+**Rules to keep**
+- Test what the user sees or what's true afterwards, not which functions ran.
+- A value-based field shows only the box.
+- Way A when I or Hilt call the constructor; Way B when Android does; `@Provides` for library objects.
+- Trace table: where → the real line → the real values.
