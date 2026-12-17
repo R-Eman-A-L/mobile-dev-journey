@@ -662,3 +662,23 @@ has staged or tracked.
 - A value-based field shows only the box.
 - Way A when I or Hilt call the constructor; Way B when Android does; `@Provides` for library objects.
 - Trace table: where → the real line → the real values.
+
+## Day 42, part 3: Flutter sign-in screen and navigation (Dec 16–17)
+
+**What I built**
+- `SignInUiState(isLoading, errorMessage)`: a new box each time, no `copyWith` (Day 24's null trap).
+- `SignInViewModel` (ChangeNotifier): `onSignIn` / `onSignUp(email, password)` return `Future<bool>`, one `_submit` with the Day 38 guards, a simple email regex, `_messageFor` on the enum.
+- `SignInScreen`, same shape as the habit list: controllers hold the text, `obscureText`, autofill hints, `onPressed: null` while loading, `if (!mounted) return;` after each `await`.
+- `MyApp` became a `ConsumerWidget`: `home:` from `currentUser()`, `pushReplacement` after sign-in, `pushAndRemoveUntil(..., (route) => false)` on sign-out; each page built in one helper.
+- Sign out in `HabitListViewModel` + a button in the app bar.
+- All tests green; checked on the phone.
+
+**Mistakes and what they taught me**
+- ViewModel imported `material.dart`: ViewModels import `foundation.dart`, never screen code.
+- `onTextChanged` notified on every key (no braces): use a guard clause.
+- App tests: signed Emma into one fake but gave the app a new one. Each `FakeAuthRepository()` is separate: prepare one, pass that same one.
+
+**Rules to keep**
+- Flutter: the controller holds the text; Compose: the box does.
+- After any `await` in a screen, check `mounted`.
+- Checkpoint trace: stop only where the path can change direction.
