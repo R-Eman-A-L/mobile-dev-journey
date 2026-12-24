@@ -682,3 +682,24 @@ has staged or tracked.
 - Flutter: the controller holds the text; Compose: the box does.
 - After any `await` in a screen, check `mounted`.
 - Checkpoint trace: stop only where the path can change direction.
+
+
+## Day 43–44 · Dec 23–24 · Challenge 4: Pre-Trip Check, build steps (a) to (c)
+
+**Plan finished:** data classes, interfaces (no fake for the in-memory InspectionRepository), 7-step build order with tests attached to each step.
+
+**Built:**
+- (a) New project PreTripCheck: AGP 9.5.3 (Kotlin built in), Hilt 2.61 + KSP 2.3.15, PreTripCheckApp + manifest, @AndroidEntryPoint. Saw the crash without android:name.
+- (b) Firebase: app registered with the Firebase CLI, google-services.json kept out of Git, plugin 4.6.0, BoM 34.19.0 (BoM 35 needs Kotlin 2.3), firebase-auth. Proof: "FirebaseApp initialization successful".
+- (c) Empty navigation: Navigation 3 1.2.0, Routes.kt (3 data object keys), AppNavigation.kt with placeholders, 4 navigation screen tests (one seen red).
+- New: a reusable setup guide (Hilt, Firebase, Navigation 3).
+
+**Mistakes and fixes:**
+- removeAll { it != X } kept the old key → the button did nothing. Rule: X is the NEW card.
+- remove(oldKey) vs "clear the back stack" → the code says what the plan says.
+- Wrong auto-import (androidx.compose.ui.text.Placeholder) → read the imports, Ctrl+Alt+O.
+- A test check that passes even when the feature is broken → check something only true on the new screen.
+
+**Quiz:** Day 43 plan quiz 4/5 · Day 44 setup quiz 2/5 (kotlin.compose stays, KSP never reads the manifest, -u = untracked).
+
+**Next:** step (d), the real sign-in screen, start screen from currentUser().
