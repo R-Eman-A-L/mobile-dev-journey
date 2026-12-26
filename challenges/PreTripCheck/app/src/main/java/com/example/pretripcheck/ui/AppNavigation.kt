@@ -8,14 +8,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.example.pretripcheck.ui.signin.SignInRoute
 
 @Composable
-fun AppNavigation() {
-    val backStack = rememberNavBackStack(SignInKey)
+fun AppNavigation(startKey: NavKey) {
+    val backStack = rememberNavBackStack(startKey)
 
     NavDisplay(
         backStack = backStack,
@@ -26,14 +28,12 @@ fun AppNavigation() {
         ),
         entryProvider = entryProvider {
             entry<SignInKey> {
-                Placeholder("Sign in") {
-                    Button(onClick = {
+                SignInRoute(
+                    onSignedIn = {
                         backStack.add(ChecklistKey)
                         backStack.removeAll { it != ChecklistKey }
-                    }) {
-                        Text("Fake sign in")
                     }
-                }
+                )
             }
 
             entry<ChecklistKey> {

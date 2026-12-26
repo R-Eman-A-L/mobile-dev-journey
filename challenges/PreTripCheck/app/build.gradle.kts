@@ -65,4 +65,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.kotlinx.coroutines.play.services)          // .await() on Firebase tasks
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)  // hiltViewModel()
+    testImplementation(libs.kotlinx.coroutines.test)                // runTest, test dispatchers
 }
