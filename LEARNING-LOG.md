@@ -703,3 +703,26 @@ has staged or tracked.
 **Quiz:** Day 43 plan quiz 4/5 · Day 44 setup quiz 2/5 (kotlin.compose stays, KSP never reads the manifest, -u = untracked).
 
 **Next:** step (d), the real sign-in screen, start screen from currentUser().
+
+
+## Day 45 · Dec 25 · Challenge 4: Pre-Trip Check, build step (d)
+
+**Built:** real Firebase sign-in.
+- Data layer copied from StreakBook and checked against the plan: User, AuthError + AuthException, AuthRepository, FirebaseAuthRepository, FakeAuthRepository.
+- Hilt: di/AppModule.kt (@Provides FirebaseAuth) and di/BindingsModule.kt (@Binds AuthRepository).
+- SignInUiState + SignInViewModel (@HiltViewModel) + 4 unit tests; breaking the catch turned the 2 error-path tests red.
+- SignInScreen + SignInRoute(onSignedIn); AppNavigation(startKey); MainActivity picks Checklist or Sign in from currentUser().
+- Navigation tests start on ChecklistKey; sign-out test dropped until step (e) (SignInRoute needs Hilt in tests). Template example tests deleted.
+- 4 unit + 5 screen tests green.
+
+**Learned:**
+- @Inject constructor (my classes) vs @Binds (interface → class) vs @Provides (recipe for a library object). Qualifiers for two implementations.
+- Holds / Does / One of → data class / class / enum or sealed. Enum vs sealed: does any choice carry its own data? Need .entries?
+- Exception translation at the boundary: AuthError = the shared vocabulary.
+- Plan all, create as needed (YAGNI).
+
+**Mistakes and fixes:** missing @HiltViewModel (unit tests can't see wiring) · "StreakBook" title and org.w3c.dom.Text came with the copy · onSignIn used for both tap and success → onSignedIn · SignInUIState → SignInUiState.
+
+**Quiz:** Day 45 (steps b and c) 5/5.
+
+**Next:** step (e), the Checklist screen with email, toggle rows and a real Sign out.
